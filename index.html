@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <title>Sky Hopper Adventure 3D — Endless Arcade Jump Game</title>
+  <meta name="description" content="A free, mobile-friendly 3D endless arcade game. Jump, double-jump, dodge 3D obstacles, unlock 16 rigged 3D characters, and fly through the 30-second rocket bonus round." />
+  <meta name="theme-color" content="#4f8cff" />
+  <meta name="color-scheme" content="dark light" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sky Hopper 3D" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- ================= LOADING SCREEN ================= -->
+    <section id="loadingScreen" class="screen active">
+      <div class="loader-wrap">
+        <div class="logo-badge">🚀</div>
+        <h1 class="loader-title">Sky Hopper<span>3D ADVENTURE</span></h1>
+        <div class="loader-bar"><div id="loaderFill" class="loader-fill"></div></div>
+        <p id="loaderText" class="loader-text">Initializing 3D Engine…</p>
+      </div>
+    </section>
+
+    <!-- ================= MAIN MENU ================= -->
+    <section id="menuScreen" class="screen">
+      <div class="bg-decor" aria-hidden="true"></div>
+      <div class="menu-card glass">
+        <div class="brand">
+          <h1 class="brand-title">Sky Hopper<span>3D ADVENTURE</span></h1>
+        </div>
+
+        <div class="menu-preview-wrap">
+          <canvas id="menuPreviewCanvas" aria-label="Featured 3D Character"></canvas>
+        </div>
+
+        <div class="hi-row glass-sub">
+          <div class="stat">
+            <span class="stat-label">Best</span>
+            <span class="stat-value" id="menuBest">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Coins</span>
+            <span class="stat-value" id="menuCoins">🪙 0</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-big" data-sfx id="btnPlay">▶ Play 3D</button>
+
+        <div class="menu-grid">
+          <button class="btn btn-soft" data-sfx id="btnShop">🛍️ 3D Shop</button>
+          <button class="btn btn-soft" data-sfx id="btnSpin">🎡 Lucky Spin</button>
+          <button class="btn btn-soft" data-sfx id="btnDaily">🎁 Daily</button>
+          <button class="btn btn-soft" data-sfx id="btnAchieve">🏆 Awards</button>
+          <button class="btn btn-soft" data-sfx id="btnHow">❓ How To</button>
+          <button class="btn btn-soft" data-sfx id="btnSettings">⚙️ Settings</button>
+        </div>
+      </div>
+      <p class="foot-note">Three.js 3D · Offline PWA · Touch &amp; Keyboard</p>
+      <p class="foot-note creator-credit">Created by <a href="tel:+8801349951819" class="creator-link">MD Anisur Rahman</a></p>
+    </section>
+
+    <!-- ================= GAME CANVAS + HUD ================= -->
+    <section id="gameScreen" class="screen">
+      <canvas id="gameCanvas"></canvas>
+
+      <div id="hud" class="hud">
+        <div class="hud-left glass-sub">
+          <div class="hud-item"><span class="hud-ico">📏</span><span id="hudDistance">0m</span></div>
+          <div class="hud-item"><span class="hud-ico">⭐</span><span id="hudScore">0</span></div>
+        </div>
+        <div class="hud-center">
+          <div id="comboBadge" class="combo-badge">Combo x1</div>
+          <!-- Difficulty / speed indicator -->
+          <div class="hud-mode glass-sub" id="hudMode">
+            <span id="hudModeLabel">MODE: HIGH</span>
+            <span id="hudSpeedMult">1.00x</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-coins glass-sub"><span class="hud-ico">🪙</span><span id="hudCoins">0</span></div>
+          <!-- Version 1.1: Special collectible counters -->
+          <div class="hud-item glass-sub"><span class="hud-ico">✨</span><span id="hudStarCrystals">0</span></div>
+          <div class="hud-item glass-sub"><span class="hud-ico">🔮</span><span id="hudSoulOrbs">0</span></div>
+          <div class="hud-item glass-sub"><span class="hud-ico">🏺</span><span id="hudAncientRelics">0</span></div>
+          <div class="hud-item glass-sub"><span class="hud-ico">👻</span><span id="hudGhostMode">0</span></div>
+          <!-- Version 1.3: Multiplier & Combo indicators -->
+          <div class="hud-item glass-sub"><span class="hud-ico">🪙</span><span id="hudMultiplier">x1</span></div>
+          <div class="hud-item glass-sub"><span class="hud-ico">🔥</span><span id="hudCombo">COMBO x1</span></div>
+          <button class="icon-btn glass-sub" id="btnPause" data-sfx aria-label="Pause">⏸</button>
+        </div>
+      </div>
+
+      <div id="livesBar" class="lives-bar"></div>
+      <div id="keysBar" class="keys-bar hidden"></div>
+      <div id="powerBar" class="power-bar hidden"><div id="powerFill" class="power-fill"></div></div>
+
+      <!-- Rocket Bonus Mode HUD (30s) -->
+      <div id="rocketBar" class="rocket-bar hidden">
+        <span class="rocket-ico">🚀</span>
+        <span id="rocketTimerText" class="rocket-stat">30s</span>
+        <div class="rocket-track"><div id="rocketFill" class="rocket-fill"></div></div>
+        <span id="rocketEnergyText" class="rocket-stat">⚡ 0</span>
+        <span id="rocketBonusText" class="rocket-stat">+0</span>
+      </div>
+
+      <!-- Rocket control hint (auto-hides after a few seconds) -->
+      <div id="rocketHint" class="rocket-hint hidden">
+        <span class="rocket-hint-touch">DRAG UP / DOWN TO FLY</span>
+        <span class="rocket-hint-wheel">SCROLL UP / DOWN TO FLY</span>
+      </div>
+
+      <!-- Dedicated Rocket Flight Controls (kept in DOM but hidden via CSS) -->
+      <div id="rocketControls" class="rocket-controls hidden">
+        <button id="btnRocketAscend" class="rocket-ctrl-btn ascend" type="button" aria-label="Ascend">
+          ⬆ ASCEND
+        </button>
+        <button id="btnRocketDescend" class="rocket-ctrl-btn descend" type="button" aria-label="Descend">
+          ⬇ DESCEND
+        </button>
+      </div>
+
+      <div id="popupLayer" class="popup-layer"></div>
+      <div id="countdown" class="countdown hidden"><span id="countNum">3</span></div>
+      <div id="tapHint" class="tap-hint hidden">Tap / Space to Jump ✨</div>
+    </section>
+
+    <!-- ================= PAUSE ================= -->
+    <section id="pauseScreen" class="screen overlay">
+      <div class="dialog glass">
+        <h2>Paused</h2>
+        <button class="btn btn-primary" data-sfx id="btnResume">▶ Resume</button>
+        <button class="btn btn-soft" data-sfx id="btnRestartPause">↻ Restart</button>
+        <button class="btn btn-soft" data-sfx id="btnQuit">🏠 Main Menu</button>
+      </div>
+    </section>
+
+    <!-- ================= GAME OVER ================= -->
+    <section id="overScreen" class="screen overlay">
+      <div class="dialog glass">
+        <h2 id="overTitle">Game Over</h2>
+        <div class="over-stats">
+          <div class="over-stat primary"><span>Final Score</span><b id="overScore">0</b></div>
+          <div class="over-stat"><span>Best Score</span><b id="overBest">0</b></div>
+          <div class="over-stat"><span>Coins</span><b id="overCoins">0</b></div>
+          <div class="over-stat"><span>Distance</span><b id="overDist">0m</b></div>
+        </div>
+        <div id="newBestTag" class="new-best hidden">🎉 New Best!</div>
+        <div class="over-actions">
+          <button class="btn btn-primary btn-big" data-sfx id="btnRetry">↻ Retry</button>
+          <button class="btn btn-soft btn-big" data-sfx id="btnHome">🏠 Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3D CHARACTER SHOP ================= -->
+    <section id="shopScreen" class="screen overlay">
+      <div class="panel shop-panel glass">
+        <div class="panel-head">
+          <h2>🛍️ 3D Character Shop</h2>
+          <div class="panel-coins">🪙 <span id="shopCoins">0</span></div>
+          <button class="icon-btn" data-sfx data-close aria-label="Close">✕</button>
+        </div>
+
+        <div class="shop-showcase glass-sub">
+          <div class="shop-preview-stage">
+            <canvas id="shopPreviewCanvas"></canvas>
+          </div>
+          <div class="shop-detail">
+            <h3 id="shopDetailName">Sunny Chick</h3>
+            <div id="shopDetailMeta" class="shop-detail-meta">Common · Animals</div>
+            <p id="shopDetailDesc" class="shop-detail-desc"></p>
+            <button id="shopDetailAction" class="btn btn-primary">Equipped</button>
+          </div>
+        </div>
+
+        <div id="shopCategoryTabs" class="cat-tabs"></div>
+        <div id="skinGrid" class="skin-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= LUCKY SPIN ================= -->
+    <section id="spinScreen" class="screen overlay">
+      <div class="panel glass narrow">
+        <div class="panel-head">
+          <h2>🎡 Lucky Spin</h2>
+          <button class="icon-btn" data-sfx data-close>✕</button>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer">▼</div>
+          <canvas id="wheelCanvas" width="280" height="280"></canvas>
+        </div>
+        <p class="hint">1 free spin daily · or 50 🪙 per spin</p>
+        <button class="btn btn-primary" data-sfx id="btnDoSpin">Spin!</button>
+      </div>
+    </section>
+
+    <!-- ================= DAILY REWARD ================= -->
+    <section id="dailyScreen" class="screen overlay">
+      <div class="panel glass narrow">
+        <div class="panel-head">
+          <h2>🎁 Daily Reward</h2>
+          <button class="icon-btn" data-sfx data-close>✕</button>
+        </div>
+        <div id="dailyGrid" class="daily-grid"></div>
+        <button class="btn btn-primary" data-sfx id="btnClaimDaily">Claim Today</button>
+        <p id="dailyMsg" class="hint"></p>
+      </div>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+    <section id="achieveScreen" class="screen overlay">
+      <div class="panel glass">
+        <div class="panel-head">
+          <h2>🏆 Achievements</h2>
+          <button class="icon-btn" data-sfx data-close>✕</button>
+        </div>
+        <div id="achieveList" class="achieve-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= HOW TO PLAY ================= -->
+    <section id="howScreen" class="screen overlay">
+      <div class="panel glass narrow">
+        <div class="panel-head">
+          <h2>❓ How To Play</h2>
+          <button class="icon-btn" data-sfx data-close>✕</button>
+        </div>
+        <ul class="how-list">
+          <li><b>Tap / Click / Space / W / ↑</b> to jump.</li>
+          <li><b>Tap again mid-air</b> for a 3D flip double jump.</li>
+          <li><b>Rocket Mode (30s):</b> Hold <b>⬆ ASCEND / W / ↑</b> or <b>⬇ DESCEND / S / ↓</b> to fly and collect energy crystals!</li>
+          <li>Dodge <b>3D obstacles</b> and grab <b>🪙 coins &amp; 💎 gems</b>.</li>
+          <li>Powerups: <b>🛡️ Shield</b>, <b>✨ Magnet</b>, <b>⚡ Slow-Mo</b>, <b>🚀 Rocket</b>.</li>
+          <li>Land cleanly after clearing an obstacle for a <b>Perfect Bonus</b>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section id="settingsScreen" class="screen overlay">
+      <div class="panel glass narrow">
+        <div class="panel-head">
+          <h2>⚙️ Settings</h2>
+          <button class="icon-btn" data-sfx data-close>✕</button>
+        </div>
+        <div class="setting-row">
+          <span>🔊 Sound Effects</span>
+          <button class="toggle" id="tglSfx" data-sfx aria-pressed="true"></button>
+        </div>
+        <div class="setting-row">
+          <span>🎵 Music</span>
+          <button class="toggle" id="tglMusic" data-sfx aria-pressed="true"></button>
+        </div>
+        <div class="setting-row">
+          <span>📳 Vibration</span>
+          <button class="toggle" id="tglVibe" data-sfx aria-pressed="true"></button>
+        </div>
+        <div class="setting-row">
+          <span>🌙 Dark Mode</span>
+          <button class="toggle" id="tglTheme" data-sfx aria-pressed="true"></button>
+        </div>
+        <div class="setting-row">
+          <span>✨ Reduced Effects</span>
+          <button class="toggle" id="tglReduced" data-sfx aria-pressed="false"></button>
+        </div>
+        <div class="setting-row">
+          <span>🎮 Graphics Quality</span>
+          <select id="selQuality" class="select-pill" aria-label="Graphics Quality">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high" selected>High</option>
+            <option value="ultra">Ultra</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>⛶ Fullscreen</span>
+          <button class="toggle" id="tglFull" data-sfx aria-pressed="false"></button>
+        </div>
+
+        <!-- Difficulty / Game Mode Selector -->
+        <div class="setting-row">
+          <span>🎮 Game Mode</span>
+          <div class="mode-dropdown" id="modeDropdown" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+            <button class="mode-dropdown-btn" id="modeDropdownBtn" aria-haspopup="listbox">
+              <span id="modeDropdownLabel">HIGH</span>
+              <span class="mode-dropdown-arrow">▼</span>
+            </button>
+            <div class="mode-dropdown-list" id="modeDropdownList" role="listbox" hidden>
+              <button class="mode-dropdown-option" data-mode="slow" role="option" aria-selected="false">
+                <span class="mode-option-name">SLOW</span>
+                <span class="mode-option-desc">Relaxed gameplay</span>
+              </button>
+              <button class="mode-dropdown-option" data-mode="medium" role="option" aria-selected="false">
+                <span class="mode-option-name">MEDIUM</span>
+                <span class="mode-option-desc">Balanced challenge</span>
+              </button>
+              <button class="mode-dropdown-option" data-mode="high" role="option" aria-selected="true">
+                <span class="mode-option-name">HIGH</span>
+                <span class="mode-option-desc">Classic gameplay</span>
+                <span class="mode-option-check">✓</span>
+              </button>
+              <button class="mode-dropdown-option" data-mode="ultraHigh" role="option" aria-selected="false">
+                <span class="mode-option-name">ULTRA HIGH</span>
+                <span class="mode-option-desc">Extreme challenge</span>
+              </button>
+            </div>
+          </div>
+          <div class="mode-desc" id="modeDesc">Default · Classic Sky Hopper experience</div>
+        </div>
+        <button class="btn btn-soft danger" data-sfx id="btnReset">Reset All Data</button>
+
+        <!-- Developer Credit -->
+        <div class="developer-credit glass-sub">
+          <h3 style="margin:0 0 8px 0; font-size: 16px;">Developer Credit</h3>
+          <p style="margin:0 0 4px 0; font-size: 13px; line-height: 1.5;">Sky Hopper Adventure</p>
+          <p style="margin:0 0 4px 0; font-size: 13px; line-height: 1.5;"><strong>Created &amp; Developed by MD Anisur Rahman</strong></p>
+          <p style="margin:0 0 4px 0; font-size: 13px; line-height: 1.5;">An independent game project proudly created in Bangladesh.</p>
+          <p style="margin:0 0 4px 0; font-size: 13px; line-height: 1.5;">Concept, game development, and creative implementation by MD Anisur Rahman.</p>
+          <p style="margin:0 0 4px 0; font-size: 13px; line-height: 1.5;">For contact and professional inquiries:</p>
+          <p style="margin:0; font-size: 13px; line-height: 1.5;"><a href="tel:+8801349951819" class="creator-link">+8801349951819</a></p>
+          <p style="margin:8px 0 0 0; font-size: 11px; color: var(--text-dim);">© 2026 MD Anisur Rahman. All Rights Reserved.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reward popup -->
+    <div id="rewardPopup" class="reward-popup hidden">
+      <div class="reward-card glass">
+        <div class="reward-emoji" id="rewardEmoji">🎉</div>
+        <div class="reward-text" id="rewardText">Reward!</div>
+        <button class="btn btn-primary" data-sfx id="rewardOk">Awesome!</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

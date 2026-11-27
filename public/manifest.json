@@ -1,0 +1,31 @@
+{
+  "name": "Sky Hopper Adventure",
+  "short_name": "Sky Hopper",
+  "description": "A free, mobile-friendly endless arcade game with coins, character skins, and a 30-second rocket bonus round.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b2a5b",
+  "theme_color": "#4f8cff",
+  "categories": [
+    "games",
+    "entertainment",
+    "casual"
+  ],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
