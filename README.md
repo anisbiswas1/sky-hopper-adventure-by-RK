@@ -1,38 +1,179 @@
-# Sky Hopper Adventure 3D
+# 🚀 Sky Hopper Adventure
 
-A polished 3D endless arcade jumping game built with **Three.js, Vite, ES Modules, Web Audio API, and PWA support**.
+### An Exciting 3D Arcade Adventure Game
 
-## Features
+**Sky Hopper Adventure** is a 3D arcade adventure game built with JavaScript, Three.js, and Vite.
 
-- **Real 3D Rendering (Three.js):** 2.5D/3D side-scrolling presentation with `WebGLRenderer`, `PerspectiveCamera`, `DirectionalLight` + `HemisphereLight`, soft shadows, and 4 quality presets (`Low`, `Medium`, `High`, `Ultra`).
-- **16 Rigged & Animated 3D Characters:** Each character has its own `.glb` model (`public/assets/characters/<id>/character.glb`) with 12 semantic animation clips (`Idle`, `Run`, `JumpStart`, `JumpUp`, `Fall`, `Land`, `DoubleJump`, `Hit`, `Victory`, `RocketAscend`, `RocketHover`, `RocketDescend`).
-  - **Original 8 (IDs preserved):** `chick`, `penguin`, `frog`, `cat`, `robot`, `unicorn`, `dragon`, `alien`
-  - **New 8:** `human-adventurer`, `astronaut`, `panda`, `fox`, `tiger`, `rabbit`, `wolf`, `dinosaur`
-- **3D Character Shop:** Category filters (`All`, `Animals`, `Fantasy`, `Robots`, `Aliens`, `Humans`, `Space`), live rotatable 3D showcase, rarity badges, and instant live equipping.
-- **Rebuilt 30-Second Rocket Bonus Mode:** Velocity-based flight physics with dedicated **ASCEND** and **DESCEND** Pointer-Event buttons on mobile and `W`/`ArrowUp` + `S`/`ArrowDown` on desktop.
-- **6 Dynamic 3D Environments:** Green Valley, Fantasy Forest, Desert Run, Snow Mountain, Neon Cyber World, and Space Dimension.
-- **Backward-Compatible Save System:** Automatically migrates `skyhopper_v1` `localStorage` data to `skyhopper_v2`.
+Explore beautiful 3D environments, control different characters, jump through challenging paths, collect coins and rare treasures, unlock special abilities, and experience exciting Rocket Mode gameplay.
 
-## Controls
+🎮 **Play, Explore, Collect, and Beat Your High Score!**
 
-- **Normal Mode:**
-  - **Mobile:** Tap anywhere on the game screen to jump; tap again mid-air to double jump.
-  - **Desktop:** Click, `Space`, `ArrowUp`, or `W`.
-- **Rocket Bonus Mode (30s):**
-  - **Mobile:** Hold `⬆ ASCEND` or `⬇ DESCEND` buttons.
-  - **Desktop:** Hold `ArrowUp` / `W` to ascend, `ArrowDown` / `S` to descend.
-- **Pause:** `⏸` button, `Escape`, or `P`.
+---
 
-## Development Commands
+## 🎮 Game Features
+
+### 🌍 3D Adventure Gameplay
+- Real-time 3D rendering powered by Three.js.
+- Six dynamic 3D environments.
+- Smooth character movement and jumping.
+- Challenging obstacles and collectible rewards.
+- Four difficulty modes: Slow, Medium, High, and Ultra High.
+
+### 🦸 Character System
+- 16 playable 3D characters.
+- Rigged and animated GLB character models.
+- Character selection and unlocking.
+- Character shop with 3D previews.
+- Multiple character categories and skins.
+
+### 🚀 Rocket Mode
+- Special 30-second Rocket Bonus Mode.
+- Velocity-based flight physics.
+- Mobile touch-drag steering.
+- Desktop mouse wheel steering.
+- Keyboard flight controls.
+- Special flight rewards and challenges.
+
+### ⚡ Special Abilities & Power-ups
+- Default Double Jump.
+- Ghost Mode.
+- Energy Shield.
+- Mega Magnet.
+- Slow Motion.
+- Additional gameplay power-ups.
+
+### 💎 Special Collectibles
+Discover rare collectible items:
+
+- 💎 Star Crystal
+- 🔮 Soul Orb
+- 👑 Ancient Relic
+
+### 🪙 Coin & Reward System
+- 2X Coin Multiplier.
+- 3X Coin Multiplier.
+- Consecutive Coin Combo System.
+- Milestone Bonus Rewards.
+- Persistent Coin Balance.
+
+### 💾 Player Progression
+- Persistent game progress using LocalStorage.
+- Character unlocking and selection.
+- Best Score tracking.
+- Difficulty preferences.
+- Existing player save migration.
+
+---
+
+## 🎮 How to Play
+
+### Normal Gameplay
+
+**Mobile:**
+- Tap the game screen to jump.
+- Tap again while airborne to perform the default Double Jump.
+
+**Desktop:**
+- Spacebar
+- Arrow Up
+- W
+
+Collect Coins, avoid obstacles, discover Power-ups, and achieve the highest possible score.
+
+### Rocket Mode
+
+**Mobile:**
+- Touch and drag upward to ascend.
+- Touch and drag downward to descend.
+- Release your finger to stop directional steering.
+
+**Desktop:**
+- Mouse Wheel Up: Ascend.
+- Mouse Wheel Down: Descend.
+- Arrow Up / W: Ascend.
+- Arrow Down / S: Descend.
+
+### Pause
+- Use the in-game Pause button.
+- Press Escape or P on supported keyboard controls.
+
+---
+
+## 🛠️ Technology Stack
+
+- JavaScript (ES Modules)
+- Three.js
+- Vite
+- HTML5
+- CSS3
+- WebGL
+- Web Audio API
+- Vitest
+
+---
+
+## 💻 Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/anisbiswas1/sky-hopper-adventure-by-RK.git
+```
+
+Open the project folder:
+
+```bash
+cd sky-hopper-adventure-by-RK
+```
+
+Install dependencies:
 
 ```bash
 npm install
-npm run generate:characters   # Regenerates all 16 rigged .glb models & thumbnails
-npm run dev                   # Start Vite dev server
-npm test                      # Run Vitest unit & asset verification suite
-npm run build                 # Build static production bundle into dist/
 ```
 
-## GitHub Pages Deployment
+Start the development server:
 
-The project uses relative asset paths (`base: "./"` in `vite.config.js`) so it works on any GitHub Pages subpath. Pushing to `main` triggers `.github/workflows/deploy.yml` to test, build `dist/`, and deploy automatically.
+```bash
+npm run dev
+```
+
+Build the production version:
+
+```bash
+npm run build
+```
+
+Run automated tests:
+
+```bash
+npm test
+```
+
+---
+
+## 🌐 Deployment
+
+The project supports deployment using GitHub Pages and GitHub Actions.
+
+After configuring GitHub Pages, pushing changes to the `main` branch can automatically build and deploy the game.
+
+**Repository:**
+
+https://github.com/anisbiswas1/sky-hopper-adventure-by-RK
+
+**Live Game:**
+
+https://anisbiswas1.github.io/sky-hopper-adventure-by-RK/
+
+---
+
+## 🎯 Project Vision
+
+The vision of Sky Hopper Adventure is to create an exciting and continuously evolving 3D arcade gaming experience.
+
+Future updates aim to introduce more adventures, environments, challenges, characters, special abilities, and unique gameplay experiences.
+
+**Developed with passion by RK.**
+
+⭐ Enjoy the Adventure!
